@@ -1,0 +1,18 @@
+{
+  "product_ids": [
+    "w1",
+    "w2",
+    "w3"
+  ],
+  "shared": {
+    "name": "Fitness Watch",
+    "search_term": "fitness watch",
+    "title": "{name} {label}, Health & Fitness Tracker, Sleep Tracking, All-Day Health Monitoring, iOS & Android Compatible (Black)",
+    "image": "/static/products/neutral.png",
+    "price": "₹4,799",
+    "price_note": "Inclusive of all taxes",
+    "rating": 4.2,
+    "rating_count": "1,200",
+    "key_specs": "1.6-inch display | 10-day battery | heart rate, SpO2, sleep | 50 m water resistant"
+  }
+}

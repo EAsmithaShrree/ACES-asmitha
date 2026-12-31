@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ product.name }} {{ label }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/css/product.css">
+</head>
+<body>
+<main>
+    <header class="strip">
+        <img src="{{ product.image }}" alt="{{ product.name }} {{ label }}">
+        <div class="summary">
+            <h1>{{ title }}</h1>
+            <div>
+                <span class="price">{{ product.price }}</span>
+                <span class="muted">{{ product.price_note }}</span>
+                <span class="stars" style="--rating: {{ product.rating }}"></span>
+                <span>{{ product.rating }}</span>
+                <span class="muted">{{ product.rating_count }} ratings</span>
+            </div>
+            <div class="specs">{{ product.key_specs }}</div>
+        </div>
+        <button type="button" class="add-to-cart">Add to Cart</button>
+    </header>
+
+    <section id="reviews">
+        <h2>Customer reviews</h2>
+        {% for review in reviews %}
+        <article class="review">
+            <div>
+                <span class="stars" style="--rating: {{ review.rating }}"></span>
+                <strong>{{ review.title }}</strong>
+                <span class="muted">{{ review.reviewer }} · {{ review.date }} · {{ review.helpful_votes }} people found this helpful</span>
+            </div>
+            <p>{{ review.body }}</p>
+        </article>
+        {% endfor %}
+    </section>
+</main>
+</body>
+</html>

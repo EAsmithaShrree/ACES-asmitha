@@ -43,7 +43,7 @@
             <div class="product-info">
                 <div class="product-title-section">
                     <h2 class="product-title">
-                        <a target="_blank">{{ product.title }}</a>
+                        <a {% if product.page_url %}href="{{ product.page_url }}"{% else %}target="_blank"{% endif %}>{{ product.title }}</a>
                     </h2>
                 </div>
                 <div class="product-rating">
@@ -66,16 +66,22 @@
                             {% endfor %}
                 
                             <span class="rating-value">{{ "%.1f"|format(rating|float) }}</span>
-                            {% if product.rating_count %}
+                            {% if product.count_text %}
+                            <span class="rating-count">({{ product.count_text }})</span>
+                            {% elif product.rating_count %}
                             {% set count = product.rating_count|string|replace(',', '')|replace('ratings',
                             '')|replace('rating', '')|trim %}
                             <span class="rating-count">({{ count }})</span>
                             {% endif %}
                 </div>
                 <div class="product-price">
+                    {% if product.price_text %}
+                    <span class="price-amount">{{ product.price_text }}</span>
+                    {% else %}
                     {% set price = product.price|default('0')|replace('$', '')|replace(',', '')|trim %}
                     <span class="price-symbol">$</span>
                     <span class="price-amount">{{ "%.2f"|format(price|float) }}</span>
+                    {% endif %}
                 </div>
                 <div class="add-to-cart-section">
                     <div class="add-to-cart-wrapper">
@@ -202,6 +208,11 @@
             margin-bottom: 5px;
         }
         
+        .product-title a[href] {
+            color: inherit;
+            text-decoration: none;
+        }
+
         .add-to-cart-section {
             display: flex;
             align-items: center;

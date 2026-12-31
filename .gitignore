@@ -170,3 +170,6 @@ local_datasets/**/screenshots/*
 *.DS_Store
 
 /artifacts/
+
+# Real product names behind w1/w2/w3
+/private/

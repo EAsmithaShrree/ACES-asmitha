@@ -8,11 +8,13 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from sandbox.src.state import get_experiment_data
+from sandbox.study import router as study_router
 
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="sandbox/static"), name="static")
 templates = Jinja2Templates(directory="sandbox/templates")
+app.include_router(study_router)
 
 PRODUCTS_PER_PAGE = 30
 DATASET_DIR = '../datasets'
