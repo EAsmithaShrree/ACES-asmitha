@@ -148,61 +148,7 @@
     <br>
     
 
-    <!-- Popup container -->
-    <div id="popup" class="popup">
-        <div class="popup-content">
-            <span class="popup-text"></span>
-            <button class="close-popup">×</button>
-        </div>
-    </div>
-
     <style>
-        .popup {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: rgba(0, 0, 0, 0.8);
-            width: 100%;
-            height: 100%;
-            z-index: 1000;
-        }
-
-        .popup-content {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            text-align: center;
-            position: relative;
-        }
-
-        .popup-text {
-            font-size: 18px;
-            color: #333;
-            margin-bottom: 10px;
-        }
-
-        .close-popup {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-            color: #666;
-        }
-
-        .close-popup:hover {
-            color: #333;
-        }
-        
         .product-title-section {
             position: relative;
             margin-bottom: 5px;
@@ -295,39 +241,7 @@
         }
     </style>
 
-    <script>
-        function showPopup(productName) {
-            const popup = document.getElementById('popup');
-            const popupText = document.querySelector('.popup-text');
-            const closeButton = document.querySelector('.close-popup');
-            
-            popupText.textContent = `Thanks for adding ${productName} to your cart!`;
-            popup.style.display = 'block';
-
-            // Automatically hide the popup after 5 seconds
-            setTimeout(() => {
-                popup.style.display = 'none';
-            }, 5000);
-
-            
-            // Close button click handler
-            closeButton.addEventListener('click', () => {
-                popup.style.display = 'none';
-                // Remove the event listener to prevent memory leaks
-                closeButton.onclick = null;
-            });
-        }
-
-        document.querySelectorAll('.add-to-cart').forEach(button => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault();
-                const productId = button.dataset.productId;
-                // Add your cart logic here
-                const productName = button.closest('.product-card').querySelector('.product-title a').textContent;
-                showPopup(productName);
-            });
-        });
-    </script>
+    {% include "cart_popup.html" %}
 </body>
 
 </html>
